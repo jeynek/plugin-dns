@@ -36,12 +36,14 @@ RUN \
         fi \
     && case "${TARGETARCH}" in \
             amd64|arm64) ;; \
+            arm) export GOARM=7 ;; \
             *) echo "Unsupported TARGETARCH: ${TARGETARCH}" && exit 1 ;; \
         esac \
     && make coredns SYSTEM="CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH}"
 
 # Base image updated by Renovate, update versionCompatibility on Alpine base bump
-FROM ghcr.io/home-assistant/base:3.24-2026.11.1@sha256:5021aac8a4b7f2a1397e23a9749dfe9f736463ffa471df6b200216c68d530fe6
+ARG BASE_IMAGE=ghcr.io/jeynek/armv7-base:3.24
+FROM ${BASE_IMAGE}
 
 # Everything in this image runs s6-supervised and is stopped gracefully
 # by s6-rc: skip the blind SIGTERM-to-SIGKILL grace sleep at shutdown.
