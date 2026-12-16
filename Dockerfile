@@ -1,3 +1,4 @@
+ARG BASE_IMAGE=ghcr.io/jeynek/armv7-base:3.24
 FROM golang:1.26.5-alpine3.24 AS builder
 
 WORKDIR /usr/src
@@ -42,7 +43,6 @@ RUN \
     && make coredns SYSTEM="CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH}"
 
 # Base image updated by Renovate, update versionCompatibility on Alpine base bump
-ARG BASE_IMAGE=ghcr.io/jeynek/armv7-base:3.24
 FROM ${BASE_IMAGE}
 
 # Everything in this image runs s6-supervised and is stopped gracefully
