@@ -6,6 +6,10 @@ on:
     - cron: "45 5 * * *"
   workflow_dispatch:
 
+permissions:
+  issues: write
+  pull-requests: write
+
 jobs:
   workflows:
     uses: home-assistant/actions/.github/workflows/stale.yaml@07f46fd2e19967768b5fd3000f91f857452b767c # 2026.11.0
